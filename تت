@@ -1,0 +1,16 @@
+const {
+  default: makeWASocket,
+  fetchLatestBaileysVersion
+} = require('@whiskeysockets/baileys');
+
+async function startBot() {
+  const { version } = await fetchLatestBaileysVersion();
+
+  console.log('WhatsApp Version:', version);
+
+  const sock = makeWASocket({
+    version
+  });
+}
+
+startBot();
